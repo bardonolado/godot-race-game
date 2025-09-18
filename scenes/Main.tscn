@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=3 uid="uid://rc0ux5wr0ljb"]
+
+[ext_resource type="PackedScene" uid="uid://dufy44lkx3vgl" path="res://scenes/RayVehicle.tscn" id="1_elqb8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elqb8"]
+albedo_color = Color(0.889167, 1, 0.81, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rvslj"]
+material = SubResource("StandardMaterial3D_elqb8")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_elqb8"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.779338, -0.563188, 0.274685, 0, 0.438371, 0.898794, -0.626604, 0.700464, -0.341639, 0, 8.98185, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1bvp3")
+
+[node name="ProtoMap" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ProtoMap"]
+transform = Transform3D(4.06, 0, 0, 0, 5.48912, 0, 0, 0, 4.06, -79.5628, 2.35106, -9.2635)
+use_collision = true
+size = Vector3(0.0614258, 1, 4.97217)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="ProtoMap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6825, 0.904916, -9.48748)
+size = Vector3(0.563477, 2.76746, 0.444336)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="ProtoMap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.94484, 1.14794, -10.1956)
+size = Vector3(0.563477, 2.76746, 0.444336)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="ProtoMap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1922, 0.875309, -22.653)
+size = Vector3(0.563477, 2.76746, 0.444336)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="ProtoMap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9235, 0.921901, 0.108505)
+size = Vector3(0.563477, 2.76746, 0.444336)
+
+[node name="RigidBody3D" type="StaticBody3D" parent="ProtoMap"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ProtoMap/RigidBody3D"]
+transform = Transform3D(387.858, 0, 0, 0, 1, 0, 0, 0, 149.199, 3.61228, 0, 5.72489)
+mesh = SubResource("PlaneMesh_rvslj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProtoMap/RigidBody3D"]
+transform = Transform3D(387.858, 0, 0, 0, 1, 0, 0, 0, 149.199, 3.61228, 0, 5.72489)
+shape = SubResource("ConcavePolygonShape3D_elqb8")
+
+[node name="RayVehicle" parent="." instance=ExtResource("1_elqb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44002, 0)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_right = 316.0
+offset_bottom = 284.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(316, 284)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(-0.636132, 4.73955e-09, -0.77158, -0.089352, 0.993272, 0.0736666, 0.766389, 0.115804, -0.631852, -14.2508, 12.0719, -13.6987)

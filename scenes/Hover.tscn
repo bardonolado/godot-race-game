@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdd1hqxcv50qf"]
+
+[ext_resource type="Script" uid="uid://bfgmmqtsp3aqg" path="res://scripts/hover.gd" id="1_rexsv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rexsv"]
+albedo_color = Color(0.419608, 0.2, 1, 1)
+metallic_specular = 0.98
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyru1"]
+material = SubResource("StandardMaterial3D_rexsv")
+size = Vector3(4, 1, 1.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rexsv"]
+points = PackedVector3Array(-2, -0.5, -0.75, -2, 0.5, -0.75, 2, -0.5, -0.75, -2, -0.5, 0.75, -2, 0.5, 0.75, 2, 0.5, -0.75, 2, -0.5, 0.75, 2, 0.5, 0.75)
+
+[node name="Hover" type="RigidBody3D"]
+script = ExtResource("1_rexsv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_jyru1")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_rexsv")
