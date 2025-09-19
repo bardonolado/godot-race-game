@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://rc0ux5wr0ljb"]
 
-[ext_resource type="PackedScene" uid="uid://dufy44lkx3vgl" path="res://scenes/RayVehicle.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://b1vcws50tjp0o" path="res://scenes/Vehicle.tscn" id="1_elqb8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -67,8 +67,8 @@ mesh = SubResource("PlaneMesh_rvslj")
 transform = Transform3D(387.858, 0, 0, 0, 1, 0, 0, 0, 149.199, 3.61228, 0, 5.72489)
 shape = SubResource("ConcavePolygonShape3D_elqb8")
 
-[node name="RayVehicle" parent="." instance=ExtResource("1_elqb8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44002, 0)
+[node name="Vehicle" parent="." instance=ExtResource("1_elqb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5582457, 0)
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 offset_right = 316.0
